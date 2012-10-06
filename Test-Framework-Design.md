@@ -11,4 +11,25 @@ We follow a few principles when designing our test framework:
 
 See the diagram below for reference on different possible layers of a Test Framework.
 
-<DIAGRAM HERE(coming soon)>
+----------------------------------------
+
+                            Test Specifications 
+                                     | 
+                           Business functionality
+                                     |
+                            Domain functionality
+                       (actions, verifications, rules)
+                               ______|________
+                             /       |         \
+                        Pages -- Entities -- Resources
+                           |_________|___________|
+                                /         \ 
+  Common API to talk with the product      |--Helpers/utilities
+           Ex: Capybara                    |--Loggers
+       __________/                         |--Resource Handlers  
+      |--WebDriver                         |--Custom Reporter
+      |--WebServices                       |--WebService Utilities 
+      |--Poltergeist
+      |--WebKit 
+
+--------
