@@ -23,12 +23,12 @@ See the diagram below for reference on different possible layers of a Test Frame
                              /       |         \
                         Pages -- Entities -- Resources
                            |_________|___________|
-                                /         \ 
-  Common API to talk with the product      |--Helpers/utilities
-           Ex: Capybara                    |--Loggers
-       __________/                         |--Resource Handlers  
-      |--WebDriver                         |--Custom Reporter
-      |--WebServices                       |--WebService Utilities 
+                               /           \ 
+    Common API to talk with the product     |--Helpers/utilities
+           Ex: Capybara                     |--Loggers
+       __________/                          |--Resource Handlers  
+      |--WebDriver                          |--Custom Reporter
+      |--WebServices                        |--WebService Utilities 
       |--Poltergeist
       |--WebKit 
 
