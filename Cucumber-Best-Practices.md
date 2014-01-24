@@ -1,6 +1,4 @@
-h1. Draft version cucumber best practice
-
-h2. Features
+## Features
 
 Feature Files Should Actually be Features, Not Entire Portions of an App
 
@@ -23,7 +21,7 @@ Other option is creating sub folder for each busines object.
 *  Group feature files by application domain, not actor
 * 1 Feature = 1 File
 
-h2. Scenarios
+## Scenarios
 
 Adding the details to a lower layer of implementation makes it is easier to write declarative scenarios, i.e.
 
@@ -58,7 +56,7 @@ If you use the same steps at the beginning of all scenarios of a feature, put th
 * Make Scenarios Independent and Deterministic
 * Use backgrounds wisely
 
-h2. Steps
+## Steps
 
 Should be easily understood just by reading the description.
 
@@ -97,7 +95,7 @@ end
 * anything that is literally specified should be in double quotes, otherwise it should be specified within the sentence.
  
 
-h2. Step definitions
+## Step definitions
 
 Add a ? immediately following the pluralized word:
 
