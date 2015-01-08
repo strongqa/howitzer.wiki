@@ -1,6 +1,6 @@
 The Page Object pattern represents the screens of your web app as a series of objects.
 
-This is an extremely useful design pattern for UI tests as it abstracts away how we get to different pages or screens. Page Object design helps us create a DSL for our tests that if something were to change on the page we don't need to change the test, we just need to update the object that represents the page.
+This is an extremely useful design pattern for UI tests as it abstracts away how we get to different pages or screens. The Page Object design helps us create a DSL for our tests. This means that if we are to change something on the page, we don’t need to change the test, but simply update the object that represents the page.
 
 Summary
 
