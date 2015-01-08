@@ -2,7 +2,7 @@
 
 Feature Files Should Actually be Features, Not Entire Portions of an App
 
-Keep your feature files organized by grouping them by business object, then action and context if any. You can put all the feature files in the same directory. For instance:
+Group your feature files by a business object, then action, and a context (if applicable). You can put all feature files in the same directory, e.g.:
 
 ```
 bank_account_add.feature
@@ -12,13 +12,14 @@ user_signup_when_invited.feature
 user_login.feature
 ```
 	
-The steps specific to the application should be organized by business object as well (bank_account_steps.rb, user_steps.rb…).
-	Keep the file organized grouping the steps by Given / When / Then.
+The steps specific to the application should be organized by a business object as well (bank_account_steps.rb, user_steps.rb…).
+	Keep the file organized by grouping the steps with Given / When / Then.
 
-Other option is creating sub folder for each busines object.
+
+Another option is to create a sub folder for every business object.
 
 **RULES**: 
-*  Group feature files by application domain, not actor
+* Group feature files by an application domain, not by an actor.
 * 1 Feature = 1 File
 
 ## Scenarios
@@ -42,46 +43,46 @@ And is on the home page
 
 Using declarative style helps both the person writing and maintaining the tests in the long run as well as the product owner to see the forest from the trees, i.e. the acceptance criteria of the feature instead of a huge number of specific actions the user needs to take to accomplish the task.
 
-There shouldn’t be any sort of coupling between scenarios. The main source of such coupling is state that persists between scenarios. This can be accidental, or worse, by design. For example one scenario could step through adding a record to a database, and subsequent scenarios depend on the existence of that record.
+There shouldn’t be any sort of coupling between scenarios. The main source of such coupling is the state that persists between scenarios. This can be done accidentally, or even worse, intentionally. For example, one scenario could step through adding a record to a database, while the subsequent scenarios depend on the existence of that record.
 
 This may work, but will create a problem if the order in which scenarios run changes, or they are run in parallel. Scenarios need to be completely independent.
 
-Each time a scenario runs, it should run the same, giving identical results. The purpose of a scenario is to describe how your system works. If you don’t have confidence that this is always the case, then it isn’t doing its job. If you have non-deterministic scenarios, find out why and fix them.
+Each time a scenario runs, it should run the same, giving identical results. The purpose of a scenario is to describe how your system works. If you don’t have confidence that this is always the case, then it does not do its job. If you have non-deterministic scenarios, find out why and fix them.
 
 
-If you use the same steps at the beginning of all scenarios of a feature, put them into the feature’s Background. Background steps are run before each scenario. But take care that you don’t put too many steps in there as your scenarios may become hard to understand.
+If you use the same steps at the beginning of all scenarios for a feature, put them into the feature’s Background. Background steps are run before each scenario. Avoid putting too many steps there since your scenarios might become difficult to understand.
 
 **RULES**:
-* Use declarative style
-* Make Scenarios Independent and Deterministic
-* Use backgrounds wisely
+* Use a declarative style.
+* Make scenarios independent and deterministic.
+* Use backgrounds wisely.
 
 ## Steps
 
-Should be easily understood just by reading the description.
+Steps must be clear and understandable (simply by reading the description).
 
-Each step should do one thing. You should not generally have step patterns containing “and.” For example:
+Each step has to perform one action. Avoid using “and” in the step patterns, e.g.:
 
 ```cucumber
 Given A and B
 ```
 
-should be split into two steps:
+Instead, use two steps:
 
 ```cucumber
 Given A
 And B
 ```
 
-Don’t assume that matched phrases must (or should) be enclosed in double quotes. Often quotes are a good idea. They make it visually clear which phrases will be passed to the step definition. For example:
+The matched phrases must not necessarily   be enclosed in the double quotes. Often quotes are a good idea as they make it visually clear which phrases will be passed to the step definition, e.g.:
 
   Given I have "potatoes" in my cart
 
-That’s reasonable. The quotes highlight the parts that change without hurting readability. But sometimes, quotes are just poor style:
+That’s reasonable. The quotes are meant to highlight the parts that are changed without hurting readability. But sometimes, quotes are just a poor style:
 
   Given I have "7" items in my cart
 
-It should be pretty obvious that the number is variable. The quotes add nothing except noise. A better step would read:
+It should be pretty obvious that the number is a variable. The quotes add nothing but the noise. A good example of a step is:
 
 ```ruby
 Then /^I have (\d+) items? in my cart$/ do |item_count|
@@ -90,12 +91,12 @@ end
 ```
 
 **RULES**:
-* Step description should never contain regexen, CSS or XPath selectors, any kind of code or data structure
-* Avoid Using Conjunctive Steps
-* anything that is literally specified should be in double quotes, otherwise it should be specified within the sentence.
+* The step description must contain neither regexen, CSS or XPath selectors, nor any kind of code or data structure.
+* Avoid using conjunctive steps.
+* Anything that is literally used must be in double quotes, otherwise, it should be specified within the sentence.
  
 
-## Step definitions
+## Step Definitions
 
 Add a ? immediately following the pluralized word:
 
@@ -105,7 +106,7 @@ Then /^the users? should receive an email$/ do
 end
 ```
 
-You can create non-capturing groups by adding a ?: to the beginning of a otherwise normal group (e.g. (?:some text) rather than (some text)). This is treated exactly like a normal group except that the result will is not captured and thus not passed as an argument to your step definition. This often useful in conjunction with alternation:
+You can create non-capturing groups by adding a “?:” to the beginning of an otherwise normal group (e.g. (?:some text) rather than (some text)). This is treated exactly as a normal group except that the result is not captured and thus not passed as an argument to your step definition. This might be useful in conjunction with the alternation:
 
 ```ruby
 And /^once the files? (?:have|has) finished processing$/ do
@@ -121,9 +122,9 @@ When /^(?:I|they) create a profile$/ do
 end
 ```
 
-if you’re removing a small amount of duplication but adding a lot of complexity, that’s a poor tradeoff
+That’s a bad tradeoff if you remove a small amount of duplication while adding a lot of complexity.
 
 **RULES**:
 * Use flexible pluralization.
-* Use non-capturing groups to help steps read naturally.
-* Simplify step definitions
+* Use non-capturing groups to ensure steps are read naturally.
+* Simplify step definitions.
