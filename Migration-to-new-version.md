@@ -9,7 +9,7 @@ Sometimes, it is easier to migrate manually. A classical case is a migration bet
 * Make sure you have stable green test suite on old version of Howitzer
 * Open your project for migration
 * Specify required Howitzer version in the project Gemfile file.
-* Execute `bundle update howitzer` command from a terminal.
+* Execute `bundle howitzer update` command from a terminal.
 * Take a look at [Howitzer changelog](https://github.com/strongqa/howitzer/blob/master/CHANGELOG.md). You can find links there for a code comparison between different versions. In our case, it is https://github.com/strongqa/howitzer/compare/v2.0.0...v2.0.1
 If you need to compare other versions, just change ones in URL.
 * Navigate to `Files Changed` tab to see a difference.
